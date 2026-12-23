@@ -40,7 +40,20 @@ $GLOBALS['EC_ENV'] = load_env_file(__DIR__ . '/../.env');
 
 function ec_env(string $key, string $default = ''): string
 {
-    return $GLOBALS['EC_ENV'][$key] ?? $default;
+    if (isset($GLOBALS['EC_ENV'][$key]) && $GLOBALS['EC_ENV'][$key] !== '') {
+        return trim((string) $GLOBALS['EC_ENV'][$key]);
+    }
+    $val = getenv($key);
+    if ($val !== false && $val !== '') {
+        return trim($val);
+    }
+    if (!empty($_ENV[$key])) {
+        return trim((string) $_ENV[$key]);
+    }
+    if (!empty($_SERVER[$key])) {
+        return trim((string) $_SERVER[$key]);
+    }
+    return $default;
 }
 
 function ec_supabase(string $method, string $path, ?array $body = null, array $extraHeaders = []): array
