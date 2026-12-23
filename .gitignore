@@ -1,0 +1,8 @@
+.env
+data/.env
+storage/
+*.bak
+*.zip
+api/test_connection.php
+.DS_Store
+Thumbs.db
